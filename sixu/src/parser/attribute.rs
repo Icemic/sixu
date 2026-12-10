@@ -29,16 +29,13 @@ pub fn balanced_delimiters<'a>(
 ) -> impl FnMut(&'a str) -> Result<(&'a str, &'a str), Err<VerboseError<&'a str>>> {
     move |input: &'a str| {
         let mut depth = 1;
-        let mut end = 0;
-        let chars: Vec<char> = input.chars().collect();
         let mut in_single_quote = false;
         let mut in_double_quote = false;
         let mut in_backtick = false;
         let mut escape_next = false;
 
-        while end < chars.len() && depth > 0 {
-            let ch = chars[end];
-
+        // Offsets stay in bytes so the returned slices are always valid UTF-8 boundaries.
+        for (index, ch) in input.char_indices() {
             if escape_next {
                 // If previous character was an escape, ignore special meaning of current character
                 escape_next = false;
@@ -51,6 +48,12 @@ pub fn balanced_delimiters<'a>(
                     depth += 1;
                 } else if ch == close_delim {
                     depth -= 1;
+
+                    if depth == 0 {
+                        let content = &input[..index];
+                        let remaining = &input[index + ch.len_utf8()..];
+                        return Ok((remaining, content));
+                    }
                 } else if ch == '\'' {
                     in_single_quote = true;
                 } else if ch == '"' {
@@ -65,23 +68,12 @@ pub fn balanced_delimiters<'a>(
             } else if ch == '`' && in_backtick {
                 in_backtick = false;
             }
-
-            end += 1;
         }
 
-        if depth != 0 {
-            return Err(Err::Error(VerboseError::from_error_kind(
-                input,
-                ErrorKind::Tag,
-            )));
-        }
-
-        // Extract content (minus 1 because we don't include the closing delimiter)
-        let content = &input[..end - 1];
-        let remaining = &input[end..];
-
-        // Return remaining input and content
-        Ok((remaining, content))
+        Err(Err::Error(VerboseError::from_error_kind(
+            input,
+            ErrorKind::Tag,
+        )))
     }
 }
 
@@ -144,6 +136,23 @@ mod tests {
         };
         let result = attribute(input).unwrap().1;
         assert_eq!(result, expected);
+    }
+
+    #[test]
+    fn test_balanced_delimiters_with_multibyte_content() {
+        // Regression: the counter advanced over characters while the slices used
+        // byte offsets, so any non-ASCII content panicked on a char boundary.
+        let (remaining, content) = balanced_delimiters('{', '}')("中文 变量 } tail").unwrap();
+        assert_eq!(content, "中文 变量 ");
+        assert_eq!(remaining, " tail");
+    }
+
+    #[test]
+    fn test_balanced_delimiters_ignores_braces_in_strings() {
+        let (remaining, content) =
+            balanced_delimiters('{', '}')("ARCHIVE['中文 { 括号'] = 1 } tail").unwrap();
+        assert_eq!(content, "ARCHIVE['中文 { 括号'] = 1 ");
+        assert_eq!(remaining, " tail");
     }
 
     #[test]
