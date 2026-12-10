@@ -5,6 +5,31 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## v0.15.1 (2026-12-10)
+
+### Bug Fixes
+
+ - <csr-id-61b8e8a8f9d296bab4ed07cb870aab029583d5b4/> handle UTF-8 in balanced delimiter parsing
+
+### Commit Statistics
+
+<csr-read-only-do-not-edit/>
+
+ - 1 commit contributed to the release.
+ - 124 days passed between releases.
+ - 1 commit was understood as [conventional](https://www.conventionalcommits.org).
+ - 0 issues like '(#ID)' were seen in commit messages
+
+### Commit Details
+
+<csr-read-only-do-not-edit/>
+
+<details><summary>view details</summary>
+
+ * **Uncategorized**
+    - Handle UTF-8 in balanced delimiter parsing ([`61b8e8a`](https://github.com/Icemic/sixu/commit/61b8e8a8f9d296bab4ed07cb870aab029583d5b4))
+</details>
+
 ## v0.15.0 (2026-08-08)
 
 ### Chore
@@ -19,7 +44,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 <csr-read-only-do-not-edit/>
 
- - 3 commits contributed to the release.
+ - 4 commits contributed to the release.
  - 78 days passed between releases.
  - 2 commits were understood as [conventional](https://www.conventionalcommits.org).
  - 0 issues like '(#ID)' were seen in commit messages
@@ -31,6 +56,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 <details><summary>view details</summary>
 
  * **Uncategorized**
+    - Release sixu v0.15.0 ([`07e3bf6`](https://github.com/Icemic/sixu/commit/07e3bf6778f9b7a1c5f02422c9eebb2bbafad6fa))
     - Remove unused pollster dependency ([`7dc6137`](https://github.com/Icemic/sixu/commit/7dc6137e372ec88fea451d272bd81a04cd7245f7))
     - Format & lint ([`c7d652b`](https://github.com/Icemic/sixu/commit/c7d652bc67dccf9144b96cc318140877bc2c4a60))
     - Support separate markers for attributes and content ([`3c05a46`](https://github.com/Icemic/sixu/commit/3c05a46d64ea2e4316ef76c30543568854bb65c1))
@@ -40,16 +66,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 <csr-id-9e64efce0d02de7d81b32bd6962447f656014959/>
 
-### Refactor
-
- - <csr-id-9e64efce0d02de7d81b32bd6962447f656014959/> rename BlockFingerprint to Fingerprint and update related methods
-
 ### Commit Statistics
 
 <csr-read-only-do-not-edit/>
 
  - 2 commits contributed to the release.
- - 9 days passed between releases.
+ - 10 days passed between releases.
  - 1 commit was understood as [conventional](https://www.conventionalcommits.org).
  - 0 issues like '(#ID)' were seen in commit messages
 
@@ -97,9 +119,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     - Update parameter syntax for call commands in examples ([`07c5f85`](https://github.com/Icemic/sixu/commit/07c5f8533967545baa0699a7066eae92e6333713))
     - Add comment handling in CST and runtime processing ([`6798e4c`](https://github.com/Icemic/sixu/commit/6798e4c578fcee8a50e0c54331096cc94f89da88))
 </details>
-
-<csr-unknown>
-Updated CstBlock to handle comments as children nodes.Modified fingerprint encoding to ignore comment children.Enhanced block parsing to preserve comments and skip them during execution.Added tests to verify comment handling in various scenarios.<csr-unknown/>
 
 ## v0.13.0 (2026-05-09)
 
@@ -165,6 +184,7 @@ Updated CstBlock to handle comments as children nodes.Modified fingerprint encod
 <csr-read-only-do-not-edit/>
 
  - 3 commits contributed to the release.
+ - 1 day passed between releases.
  - 2 commits were understood as [conventional](https://www.conventionalcommits.org).
  - 0 issues like '(#ID)' were seen in commit messages
 
@@ -214,16 +234,12 @@ Updated CstBlock to handle comments as children nodes.Modified fingerprint encod
 
  - <csr-id-df55041da692ed237c18167d4fc2950105e92ee6/> improve escaped text parsing for empty strings and single quotes
 
-### Test
-
- - <csr-id-f229c40dde64eab96bab3a49e3d20c6ae8fa27aa/> add tests for handling empty string parameters and quoted strings
-
 ### Commit Statistics
 
 <csr-read-only-do-not-edit/>
 
  - 3 commits contributed to the release.
- - 18 days passed between releases.
+ - 19 days passed between releases.
  - 2 commits were understood as [conventional](https://www.conventionalcommits.org).
  - 0 issues like '(#ID)' were seen in commit messages
 
@@ -283,7 +299,7 @@ Updated CstBlock to handle comments as children nodes.Modified fingerprint encod
 <csr-read-only-do-not-edit/>
 
  - 5 commits contributed to the release.
- - 25 days passed between releases.
+ - 26 days passed between releases.
  - 4 commits were understood as [conventional](https://www.conventionalcommits.org).
  - 0 issues like '(#ID)' were seen in commit messages
 
@@ -316,16 +332,12 @@ Updated CstBlock to handle comments as children nodes.Modified fingerprint encod
  - <csr-id-6aee2bc2e98d247b365668ec306552f2e22a0533/> ensure default values for new fields in ExecutionState for archive compatibility
  - <csr-id-3a5bb1a90d0adf5dfba2b42ad33e44154bb8d70f/> formatter
 
-### Refactor
-
- - <csr-id-52826750cdc719a62620aa7f6f3350f15b8e7c92/> move and update test module organization
-
 ### Commit Statistics
 
 <csr-read-only-do-not-edit/>
 
  - 11 commits contributed to the release over the course of 54 calendar days.
- - 60 days passed between releases.
+ - 61 days passed between releases.
  - 6 commits were understood as [conventional](https://www.conventionalcommits.org).
  - 0 issues like '(#ID)' were seen in commit messages
 
@@ -352,13 +364,6 @@ Updated CstBlock to handle comments as children nodes.Modified fingerprint encod
 ## v0.8.0 (2025-12-22)
 
 <csr-id-0177191766ddff6c78a7d0b6a646301333d902df/>
-
-### Refactor
-
- - <csr-id-0177191766ddff6c78a7d0b6a646301333d902df/> simplify argument model by removing flags and optionals
-   Unifies argument handling by making all arguments non-optional and removing separate flags.
-   Boolean arguments are now implicit when no value is specified, streamlining parsing and runtime logic.
-   Reduces complexity and improves code maintainability.
 
 ### Commit Statistics
 
@@ -387,11 +392,6 @@ Updated CstBlock to handle comments as children nodes.Modified fingerprint encod
 ### New Features
 
  - <csr-id-4320fdc0688488a6b27be24697b46f9bb6c5b2c1/> add ts-rs support for argument serialization and update dependencies
-
-### Refactor
-
- - <csr-id-39c38c473200344ef14c0a7b8c30b8b2ebd0a51d/> resolve arguments to literals before execution
-   Updates command and system call handling to resolve all arguments to their literal values before execution, introducing resolved data structures for clarity and type safety. Simplifies executor logic by removing runtime value resolution steps, improving maintainability and reducing potential errors from deferred evaluation.
 
 ### Commit Statistics
 
@@ -451,7 +451,7 @@ Updated CstBlock to handle comments as children nodes.Modified fingerprint encod
 <csr-read-only-do-not-edit/>
 
  - 2 commits contributed to the release.
- - 29 days passed between releases.
+ - 30 days passed between releases.
  - 1 commit was understood as [conventional](https://www.conventionalcommits.org).
  - 0 issues like '(#ID)' were seen in commit messages
 
@@ -477,7 +477,7 @@ Updated CstBlock to handle comments as children nodes.Modified fingerprint encod
 <csr-read-only-do-not-edit/>
 
  - 2 commits contributed to the release.
- - 1 day passed between releases.
+ - 2 days passed between releases.
  - 1 commit was understood as [conventional](https://www.conventionalcommits.org).
  - 0 issues like '(#ID)' were seen in commit messages
 
@@ -500,10 +500,6 @@ Updated CstBlock to handle comments as children nodes.Modified fingerprint encod
 
  - <csr-id-b6b466614d95ca8761b5ad6e0bc0818ddd71c485/> update RuntimeExecutor methods to return boolean for improved execution control
  - <csr-id-033d591f0a0d8559b38fe94e4ee2d88262842277/> refactor runtime executor methods to return boolean for immediate execution control
-
-### Test
-
- - <csr-id-bb83e0c58c47ba43c8e3ff561fdf1783988507f9/> add cases to preserve backslashes in plain text parsing
 
 ### Commit Statistics
 
@@ -560,20 +556,6 @@ Updated CstBlock to handle comments as children nodes.Modified fingerprint encod
 
  - <csr-id-9f40b708d052ecb00714b3010e5d296e5fb465ff/> lint
  - <csr-id-6027fac8bf40c826f95b3284451fc3ec0cf33053/> clear archived variables on context termination
-
-### Refactor
-
- - <csr-id-ea422f6635341a48ca8b4bacafab9201b9a16f8c/> simplify entry block initialization in Sample executor
- - <csr-id-eed7a76ea176ee96815a9bd0449fcc9397a48e27/> remove unused serde_json error import from error.rs
- - <csr-id-0c584ae1539530b4ecdc9e001f15d0a5c83d24cb/> update Sample executor to use RuntimeContext and improve command handling
- - <csr-id-3a59b18fdef992fbff2e1b473af0d01e66bde2e7/> restructure runtime architecture to use composition
-   Replaces trait-based runtime design with a concrete Runtime struct that composes a RuntimeContext and RuntimeExecutor.
-   
-   Separates concerns by moving data management to RuntimeContext and execution logic to RuntimeExecutor trait methods that now accept context parameters.
-   
-   Improves modularity and testability by decoupling data storage from execution behavior, making it easier to swap implementations and manage state independently.
- - <csr-id-5dc8331a9d585474f0af0007817a7091735bcbc8/> rename Primitive enum to Literal and update related references
- - <csr-id-074234718cbea6a9de5f406fa5df4f243fc8baa4/> auto implement Runtime trait for structs implements RuntimeDataSource + RuntimeExecutor
 
 ### Commit Statistics
 
@@ -647,10 +629,6 @@ Updated CstBlock to handle comments as children nodes.Modified fingerprint encod
  - <csr-id-f5d07c74295f5fb996049a572ccde29231174b46/> update file paths in parse example and enhance sample with multi-line variable reference text
  - <csr-id-2bcd8784a82de8e8feb85f509eed5017d249167b/> add missing code block and adjust script block formatting in sample example
  - <csr-id-7bea0a5faff7ed7644a0f4c4efd19a447597d24d/> update example syntax and enhance argument parsing tests
-
-### Refactor
-
- - <csr-id-5fa6d1aa5811e5323ea33a0a580c1d82fc84ba78/> rename SixuResult to ParseResult
 
 ### Commit Statistics
 
