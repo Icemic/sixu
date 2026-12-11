@@ -1,7 +1,7 @@
 use sixu::error::{Result as SixuResult, RuntimeError};
 use sixu::format::{ResolvedCommandLine, ResolvedSystemCallLine, Story};
 use sixu::parser::parse;
-use sixu::runtime::{Runtime, RuntimeContext, RuntimeExecutor, StepResult};
+use sixu::runtime::{LineContext, Runtime, RuntimeContext, RuntimeExecutor, StepResult};
 
 #[derive(Default)]
 struct CollectExecutor {
@@ -35,6 +35,7 @@ impl RuntimeExecutor for CollectExecutor {
     fn handle_text(
         &mut self,
         _ctx: &mut RuntimeContext,
+        _line: &LineContext<'_>,
         _leading: Option<&str>,
         _text: Option<&str>,
         _tailing: Option<&str>,

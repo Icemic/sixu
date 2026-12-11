@@ -7,7 +7,7 @@ use std::collections::HashMap;
 
 pub use self::callback::*;
 pub use self::datasource::{LoopControl, RuntimeContext};
-pub use self::executor::RuntimeExecutor;
+pub use self::executor::{LineContext, RuntimeExecutor};
 pub use self::state::ExecutionState;
 
 use crate::error::{Result, RuntimeError};
@@ -434,6 +434,13 @@ impl<E: RuntimeExecutor> Runtime<E> {
         let marker = child.marker.clone();
         let is_resuming_condition = self.condition_result.is_some();
 
+        // Only text lines pay for the fingerprint; hashing a Block child would
+        // recursively hash its whole subtree.
+        let line_fingerprint = match &child.content {
+            ChildContent::TextLine(..) => Some(crate::fingerprint_child_semantics(&child)),
+            _ => None,
+        };
+
         // Extract attribute info before potentially moving child
         let (attribute_marker, keyword, condition) = if !child.attributes.is_empty() {
             if child.attributes.len() > 1 {
@@ -543,8 +550,14 @@ impl<E: RuntimeExecutor> Runtime<E> {
                     TailingText::None => None,
                     TailingText::Text(t) => Some(t),
                 };
+                let line = LineContext {
+                    content_fingerprint: line_fingerprint
+                        .expect("text line always carries a fingerprint"),
+                    marker: marker.as_ref(),
+                };
                 self.executor.handle_text(
                     &mut self.context,
+                    &line,
                     leading.as_deref(),
                     text.as_deref(),
                     tailing.as_deref(),

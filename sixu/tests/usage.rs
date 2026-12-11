@@ -1,7 +1,7 @@
 use sixu::error::RuntimeError;
 use sixu::format::*;
 use sixu::parser::parse;
-use sixu::runtime::{Runtime, RuntimeContext, RuntimeExecutor, StepResult};
+use sixu::runtime::{LineContext, Runtime, RuntimeContext, RuntimeExecutor, StepResult};
 
 const SAMPLE: &str = r#"
 ::entry {
@@ -148,6 +148,7 @@ impl RuntimeExecutor for SampleExecutor {
     fn handle_text(
         &mut self,
         _ctx: &mut RuntimeContext,
+        _line: &LineContext<'_>,
         _leading: Option<&str>,
         text: Option<&str>,
         _tailing: Option<&str>,

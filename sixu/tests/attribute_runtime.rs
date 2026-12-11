@@ -3,7 +3,7 @@ use std::sync::{Arc, Mutex};
 use sixu::error::RuntimeError;
 use sixu::format::*;
 use sixu::parser::parse;
-use sixu::runtime::{Runtime, RuntimeContext, RuntimeExecutor, StepResult};
+use sixu::runtime::{LineContext, Runtime, RuntimeContext, RuntimeExecutor, StepResult};
 
 /// Test executor that tracks execution events and supports condition evaluation
 struct TestExecutor {
@@ -94,6 +94,7 @@ impl RuntimeExecutor for TestExecutor {
     fn handle_text(
         &mut self,
         _ctx: &mut RuntimeContext,
+        _line: &LineContext<'_>,
         _leading: Option<&str>,
         text: Option<&str>,
         _tailing: Option<&str>,

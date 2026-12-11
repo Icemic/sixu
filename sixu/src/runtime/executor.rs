@@ -1,7 +1,20 @@
 use crate::error::Result;
 use crate::format::*;
+use crate::Fingerprint;
 
 use super::RuntimeContext;
+
+/// Identity and metadata of the line that is about to be displayed.
+#[derive(Debug, Clone)]
+pub struct LineContext<'a> {
+    /// Stable semantic fingerprint of the executing child's AST.
+    ///
+    /// Comments and markers are excluded; template literals are encoded
+    /// structurally, so the value does not depend on evaluated variables.
+    pub content_fingerprint: Fingerprint,
+    /// Marker bound to this child, if any. Reserved for future use.
+    pub marker: Option<&'a LineMarker>,
+}
 
 /// Trait defining the executor behavior for runtime execution
 pub trait RuntimeExecutor: Send + Sync {
@@ -26,6 +39,7 @@ pub trait RuntimeExecutor: Send + Sync {
     fn handle_text(
         &mut self,
         ctx: &mut RuntimeContext,
+        line: &LineContext<'_>,
         leading: Option<&str>,
         text: Option<&str>,
         tailing: Option<&str>,
