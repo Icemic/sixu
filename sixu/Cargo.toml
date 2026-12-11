@@ -15,7 +15,6 @@ ts = ["dep:ts-rs"]
 
 [dependencies]
 anyhow = "1"
-arc-swap = "1.7"
 log = "0.4"
 nom = "8.0"
 nom-language = "0.1"
