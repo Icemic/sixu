@@ -5,6 +5,38 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## v0.16.0 (2026-12-11)
+
+### Chore
+
+ - <csr-id-323936ac3500b4ba96b72daab7378787952927b3/> remove unused arc-swap dependency
+ - <csr-id-cb932fe3d2d6be5577910ab052302e7101b024bf/> tidy fingerprint decoding and comment docs
+
+### New Features
+
+ - <csr-id-328a69c919dc3959deb3522ab24370540e67d55e/> provide line context to text handlers
+
+### Commit Statistics
+
+<csr-read-only-do-not-edit/>
+
+ - 3 commits contributed to the release.
+ - 1 day passed between releases.
+ - 3 commits were understood as [conventional](https://www.conventionalcommits.org).
+ - 0 issues like '(#ID)' were seen in commit messages
+
+### Commit Details
+
+<csr-read-only-do-not-edit/>
+
+<details><summary>view details</summary>
+
+ * **Uncategorized**
+    - Remove unused arc-swap dependency ([`323936a`](https://github.com/Icemic/sixu/commit/323936ac3500b4ba96b72daab7378787952927b3))
+    - Tidy fingerprint decoding and comment docs ([`cb932fe`](https://github.com/Icemic/sixu/commit/cb932fe3d2d6be5577910ab052302e7101b024bf))
+    - Provide line context to text handlers ([`328a69c`](https://github.com/Icemic/sixu/commit/328a69c919dc3959deb3522ab24370540e67d55e))
+</details>
+
 ## v0.15.1 (2026-12-10)
 
 ### Bug Fixes
@@ -15,7 +47,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 <csr-read-only-do-not-edit/>
 
- - 1 commit contributed to the release.
+ - 2 commits contributed to the release.
  - 124 days passed between releases.
  - 1 commit was understood as [conventional](https://www.conventionalcommits.org).
  - 0 issues like '(#ID)' were seen in commit messages
@@ -27,6 +59,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 <details><summary>view details</summary>
 
  * **Uncategorized**
+    - Release sixu v0.15.1 ([`98b00a2`](https://github.com/Icemic/sixu/commit/98b00a287a581e190fd3c739d343ee28d3f09a67))
     - Handle UTF-8 in balanced delimiter parsing ([`61b8e8a`](https://github.com/Icemic/sixu/commit/61b8e8a8f9d296bab4ed07cb870aab029583d5b4))
 </details>
 
