@@ -56,7 +56,7 @@ pub fn marker_directive_comment(input: &str) -> ParseResult<&str, LineMarker> {
  * and allows multiple lines in the comment, including starts with `*` and ends with `*`
  * and allows empty comment, which is `/* */`
  * returns purely the comment content, without `/*` and `*/`
-*/
+ */
 pub fn comment_multi(input: &str) -> ParseResult<&str, &str> {
     delimited(tag("/*"), take_until("*/"), tag("*/")).parse(input)
 }
